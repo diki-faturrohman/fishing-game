@@ -307,6 +307,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &824843203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 824843204}
+  - component: {fileID: 824843205}
+  m_Layer: 0
+  m_Name: FishManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &824843204
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824843203}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &824843205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824843203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32be06507c64f054891ab7148217b49f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fishPool:
+  - {fileID: 11400000, guid: 3e902b5a3742d0a4d9a3720488e87b31, type: 2}
+  - {fileID: 11400000, guid: f462c7237fd595d4e95a4298466e771f, type: 2}
+  - {fileID: 11400000, guid: 3b501ea0aab25d14eb1474a3739c9998, type: 2}
+  - {fileID: 11400000, guid: 990c004553f96c84b988d9279e05099e, type: 2}
+  - {fileID: 11400000, guid: a8aaefb0d0308ab4bb6fd1abbe3e147c, type: 2}
+  - {fileID: 11400000, guid: 11fa78f9148df9445a97cefe00913619, type: 2}
+  fallbackFish: {fileID: 11400000, guid: 3e902b5a3742d0a4d9a3720488e87b31, type: 2}
+  rareBaitBonusMultiplier: 1
 --- !u!1 &1044682274
 GameObject:
   m_ObjectHideFlags: 0
@@ -451,6 +504,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   reelController: {fileID: 1940564897}
+  fishManager: {fileID: 824843205}
   minWaitTime: 2
   maxWaitTime: 6
   biteReactionWindow: 1
@@ -816,6 +870,7 @@ SceneRoots:
   - {fileID: 1871255447}
   - {fileID: 1446807879}
   - {fileID: 1280570217}
+  - {fileID: 824843204}
   - {fileID: 1970876028}
   - {fileID: 1577906208}
   - {fileID: 1044682275}

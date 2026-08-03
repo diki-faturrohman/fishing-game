@@ -15,6 +15,7 @@ namespace FishingPanic
     {
         [Header("References")]
         [SerializeField] private ReelController reelController;
+        [SerializeField] private FishManager fishManager;
 
         [Header("Waiting Settings (TDD Section 7)")]
         [SerializeField] private float minWaitTime = 2f;
@@ -26,6 +27,8 @@ namespace FishingPanic
         public FishingState CurrentState { get; private set; } = FishingState.Idle;
 
         private Coroutine activeRoutine;
+        private FishData currentFish;
+        private float currentFishWeight;
 
         private void Update()
         {
@@ -82,8 +85,10 @@ namespace FishingPanic
             Debug.Log($"[FishingManager] Waiting {waitTime:F1}s before bite...");
             yield return new WaitForSeconds(waitTime);
 
-            // TODO Hari 3: FishManager.SelectFish() untuk menentukan ikan yang menggigit
-            // Untuk Hari 1, cukup lanjut ke Bite tanpa data ikan spesifik.
+            // FishManager memilih ikan yang akan menggigit (TDD Section 9)
+            currentFish = fishManager.SelectFish();
+            currentFishWeight = fishManager.GenerateWeight(currentFish);
+            Debug.Log($"[FishingManager] Fish selected: {currentFish?.fishName} ({currentFishWeight:F1}kg)");
 
             // 3. Bite
             SetState(FishingState.Bite);
@@ -102,8 +107,7 @@ namespace FishingPanic
         private void OnBiteReactionSuccess()
         {
             SetState(FishingState.Reeling);
-            // Hari 3: panggil reelController.OverrideFromFishData(selectedFish) di sini
-            // sebelum StartReeling(), begitu FishManager sudah memilih ikan.
+            reelController.OverrideFromFishData(currentFish);
             reelController.StartReeling();
         }
 
@@ -114,6 +118,12 @@ namespace FishingPanic
         {
             if (CurrentState != FishingState.Reeling) return;
             SetState(FishingState.Caught);
+
+            float value = currentFish != null ? currentFish.CalculateValue(currentFishWeight) : 0f;
+            GameManager.Instance.RegisterCatch(value, currentFishWeight);
+            Debug.Log($"[FishingManager] Caught {currentFish?.fishName}, weight {currentFishWeight:F1}kg, value ${value:F0}");
+            // TODO Hari 5: tampilkan CatchResultUI (nama, berat, nilai - GDD Section 12)
+
             StartCoroutine(ReturnToIdleAfter(1.5f));
         }
 
