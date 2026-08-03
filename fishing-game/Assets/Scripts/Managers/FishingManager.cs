@@ -13,6 +13,9 @@ namespace FishingPanic
     /// </summary>
     public class FishingManager : MonoBehaviour
     {
+        [Header("References")]
+        [SerializeField] private ReelController reelController;
+
         [Header("Waiting Settings (TDD Section 7)")]
         [SerializeField] private float minWaitTime = 2f;
         [SerializeField] private float maxWaitTime = 6f;
@@ -46,9 +49,8 @@ namespace FishingPanic
                     OnBiteReactionSuccess();
                     break;
 
-                case FishingState.Reeling:
-                    // TODO Hari 2: teruskan ke ReelController (hold-to-reel)
-                    break;
+                // State Reeling sengaja tidak ditangani di sini - ReelController.Update()
+                // membaca Input.GetKey(Space) langsung untuk mekanik hold-to-reel.
 
                 default:
                     // Casting / Waiting / Caught / Escaped: input Space diabaikan
@@ -100,12 +102,13 @@ namespace FishingPanic
         private void OnBiteReactionSuccess()
         {
             SetState(FishingState.Reeling);
-            // TODO Hari 2: aktifkan ReelController, mulai mini-game tension/progress
-            Debug.Log("[FishingManager] Reeling started (mini-game reel belum diimplementasi).");
+            // Hari 3: panggil reelController.OverrideFromFishData(selectedFish) di sini
+            // sebelum StartReeling(), begitu FishManager sudah memilih ikan.
+            reelController.StartReeling();
         }
 
         /// <summary>
-        /// Dipanggil oleh ReelController nanti (Hari 2) saat progress >= 100%.
+        /// Dipanggil oleh ReelController saat progress >= 100%.
         /// </summary>
         public void OnCaught()
         {
@@ -115,7 +118,8 @@ namespace FishingPanic
         }
 
         /// <summary>
-        /// Dipanggil oleh ReelController nanti (Hari 2) saat tension >= maxTension.
+        /// Dipanggil oleh ReelController saat tension >= maxTension, atau saat
+        /// tension terlalu rendah terlalu lama.
         /// </summary>
         public void OnLineBreak()
         {

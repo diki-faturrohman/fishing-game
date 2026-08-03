@@ -450,6 +450,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01a491ecc9a804242bdd988970071a82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  reelController: {fileID: 1940564897}
+  minWaitTime: 2
+  maxWaitTime: 6
+  biteReactionWindow: 1
 --- !u!1 &1446807878
 GameObject:
   m_ObjectHideFlags: 0
@@ -494,6 +498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ab7294b67ffcad4693eb6a0cefd6718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sessionDuration: 300
 --- !u!1 &1577906207
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,6 +601,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1940564896}
+  - component: {fileID: 1940564897}
   m_Layer: 0
   m_Name: FishingRod
   m_TagString: Untagged
@@ -618,6 +624,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1940564897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940564895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 889c839b0eb141c43998814d263ed2a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fishingManager: {fileID: 1280570218}
+  maxTension: 100
+  reelSpeed: 25
+  tensionRise: 30
+  tensionRecovery: 20
+  progressDecay: 5
+  fishAggressiveness: 4
+  minSafeTension: 15
+  lowTensionGraceTime: 2.5
 --- !u!1 &1970876027
 GameObject:
   m_ObjectHideFlags: 0
