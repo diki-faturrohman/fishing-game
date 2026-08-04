@@ -32,6 +32,10 @@ namespace FishingPanic
         [SerializeField] private float minSafeTension = 15f;
         [SerializeField] private float lowTensionGraceTime = 2.5f;
 
+        [Header("Audio (GDD Section 14)")]
+        [Range(0.5f, 0.95f)]
+        [SerializeField] private float tensionWarningThreshold = 0.8f; // % dari maxTension
+
         public float Tension { get; private set; }
         public float Progress { get; private set; }
         public float TensionNormalized => Mathf.Clamp01(Tension / maxTension);
@@ -42,6 +46,7 @@ namespace FishingPanic
         public event Action OnValuesChanged;
 
         private float lowTensionTimer;
+        private bool hasPlayedTensionWarning;
 
         private void Update()
         {
@@ -68,6 +73,7 @@ namespace FishingPanic
             Tension = Mathf.Clamp(Tension, 0f, maxTension);
 
             HandleLowTension();
+            HandleTensionWarning();
 
             OnValuesChanged?.Invoke();
 
@@ -103,6 +109,17 @@ namespace FishingPanic
             }
         }
 
+        private void HandleTensionWarning()
+        {
+            // Suara peringatan hanya sekali per sesi reel, saat tension pertama kali
+            // melewati ambang batas (GDD Section 14: "Tension warning")
+            if (!hasPlayedTensionWarning && TensionNormalized >= tensionWarningThreshold)
+            {
+                AudioManager.Instance?.PlayTensionWarning();
+                hasPlayedTensionWarning = true;
+            }
+        }
+
         /// <summary>
         /// Dipanggil FishingManager saat masuk state Reeling (setelah bite reaction sukses).
         /// </summary>
@@ -111,7 +128,9 @@ namespace FishingPanic
             Progress = 0f;
             Tension = maxTension * 0.3f; // mulai dengan sedikit tension, bukan nol
             lowTensionTimer = 0f;
+            hasPlayedTensionWarning = false;
             IsActive = true;
+            AudioManager.Instance?.PlayReel();
         }
 
         private void EndReeling()

@@ -47,18 +47,13 @@ namespace FishingPanic
         public float LineMultiplier => 1f + lineLevel * lineEffectPerLevel;
         public float BaitMultiplier => 1f + baitLevel * baitEffectPerLevel;
 
+        /// <summary>Hari 5: ShopUI subscribe untuk refresh tampilan level/harga.</summary>
+        public event System.Action OnUpgradeChanged;
+
         private void Start()
         {
             // Efek upgrade diterapkan saat sesi mulai (TDD Section 10)
             ApplyBaitEffect();
-        }
-
-        private void Update()
-        {
-            // TODO Hari 5: hapus, gantikan dengan OnClick tombol Buy di ShopUI
-            if (Input.GetKeyDown(KeyCode.Alpha1)) TryPurchase(UpgradeType.Rod);
-            if (Input.GetKeyDown(KeyCode.Alpha2)) TryPurchase(UpgradeType.Line);
-            if (Input.GetKeyDown(KeyCode.Alpha3)) TryPurchase(UpgradeType.Bait);
         }
 
         public int GetLevel(UpgradeType type)
@@ -116,12 +111,14 @@ namespace FishingPanic
 
             IncrementLevel(type);
             Debug.Log($"[UpgradeManager] {type} dibeli, sekarang level {GetLevel(type)} (harga tadi ${cost:F0}).");
+            AudioManager.Instance?.PlayShop();
 
             if (type == UpgradeType.Bait)
             {
                 ApplyBaitEffect();
             }
 
+            OnUpgradeChanged?.Invoke();
             return true;
         }
 

@@ -28,6 +28,12 @@ namespace FishingPanic
 
         public FishingState CurrentState { get; private set; } = FishingState.Idle;
 
+        /// <summary>Hari 5: FishingUI dan CatchResultUI subscribe ke sini.</summary>
+        public event System.Action<FishingState> OnStateChanged;
+
+        /// <summary>Hari 5: CatchResultUI subscribe untuk menampilkan nama/berat/nilai.</summary>
+        public event System.Action<string, float, float> OnCatchResult;
+
         private Coroutine activeRoutine;
         private FishData currentFish;
         private float currentFishWeight;
@@ -126,7 +132,7 @@ namespace FishingPanic
             GameManager.Instance.RegisterCatch(value, currentFishWeight);
             economyManager.AddMoney(value); // auto-sell (lihat catatan desain Hari 4)
             Debug.Log($"[FishingManager] Caught {currentFish?.fishName}, weight {currentFishWeight:F1}kg, value ${value:F0}");
-            // TODO Hari 5: tampilkan CatchResultUI (nama, berat, nilai - GDD Section 12)
+            OnCatchResult?.Invoke(currentFish != null ? currentFish.fishName : "Unknown", currentFishWeight, value);
 
             StartCoroutine(ReturnToIdleAfter(1.5f));
         }
@@ -152,8 +158,16 @@ namespace FishingPanic
         {
             Debug.Log($"[FishingManager] {CurrentState} -> {newState}");
             CurrentState = newState;
-            // TODO: broadcast event ke UIManager (mis. event OnStateChanged) supaya
-            // FishingUI bisa update Bite Prompt / Tension Bar / Progress Bar (GDD Section 12)
+            OnStateChanged?.Invoke(newState);
+
+            // Audio feedback sesuai GDD Section 14 (null-safe: aman kalau AudioManager belum ada di scene)
+            switch (newState)
+            {
+                case FishingState.Casting: AudioManager.Instance?.PlayCast(); break;
+                case FishingState.Bite: AudioManager.Instance?.PlayBite(); break;
+                case FishingState.Caught: AudioManager.Instance?.PlayCatch(); break;
+                case FishingState.Escaped: AudioManager.Instance?.PlayEscape(); break;
+            }
         }
     }
 }

@@ -25,6 +25,9 @@ namespace FishingPanic
         public event Action OnSessionStart;
         public event Action OnSessionEnd;
 
+        /// <summary>Hari 5: UIManager subscribe untuk update Fish Count di HUD.</summary>
+        public event Action OnStatsChanged;
+
         private void Awake()
         {
             // Simple singleton, cukup untuk scope prototype 1-scene
@@ -82,6 +85,7 @@ namespace FishingPanic
             TotalFishCaught++;
             MoneyEarned += value;
             if (weight > BiggestFishWeight) BiggestFishWeight = weight;
+            OnStatsChanged?.Invoke();
         }
     }
 }
