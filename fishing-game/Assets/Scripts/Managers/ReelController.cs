@@ -132,5 +132,15 @@ namespace FishingPanic
             fishAggressiveness = fish.pullStrength;
             reelSpeed = fish.moveSpeed > 0 ? fish.moveSpeed : reelSpeed;
         }
+
+        /// <summary>
+        /// Hari 4: terapkan efek Better Rod (reelSpeed) dan Stronger Line (maxTension).
+        /// Panggil setelah OverrideFromFishData(), sebelum StartReeling().
+        /// </summary>
+        public void ApplyUpgrades(float rodMultiplier, float lineMultiplier)
+        {
+            reelSpeed *= rodMultiplier;
+            maxTension *= lineMultiplier;
+        }
     }
 }

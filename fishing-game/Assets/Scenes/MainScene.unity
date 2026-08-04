@@ -505,6 +505,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   reelController: {fileID: 1940564897}
   fishManager: {fileID: 824843205}
+  economyManager: {fileID: 1970876029}
+  upgradeManager: {fileID: 1577906209}
   minWaitTime: 2
   maxWaitTime: 6
   biteReactionWindow: 1
@@ -562,6 +564,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1577906208}
+  - component: {fileID: 1577906209}
   m_Layer: 0
   m_Name: UpgradeManager
   m_TagString: Untagged
@@ -584,6 +587,32 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1577906209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577906207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 885aa0a2681c1fb429ef3b252c5e1c57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  economyManager: {fileID: 1970876029}
+  fishManager: {fileID: 824843205}
+  rodLevel: 0
+  maxRodLevel: 5
+  rodBaseCost: 50
+  rodEffectPerLevel: 0.15
+  lineLevel: 0
+  maxLineLevel: 5
+  lineBaseCost: 40
+  lineEffectPerLevel: 0.15
+  baitLevel: 0
+  maxBaitLevel: 5
+  baitBaseCost: 60
+  baitEffectPerLevel: 0.2
 --- !u!1 &1835120940
 GameObject:
   m_ObjectHideFlags: 0
@@ -708,6 +737,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1970876028}
+  - component: {fileID: 1970876029}
   m_Layer: 0
   m_Name: EconomyManager
   m_TagString: Untagged
@@ -730,6 +760,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1970876029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970876027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c67f87d77c8927542b94ff92ef190b83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startingMoney: 0
 --- !u!1 &2010980639
 GameObject:
   m_ObjectHideFlags: 0

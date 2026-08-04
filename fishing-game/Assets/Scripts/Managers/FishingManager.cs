@@ -16,6 +16,8 @@ namespace FishingPanic
         [Header("References")]
         [SerializeField] private ReelController reelController;
         [SerializeField] private FishManager fishManager;
+        [SerializeField] private EconomyManager economyManager;
+        [SerializeField] private UpgradeManager upgradeManager;
 
         [Header("Waiting Settings (TDD Section 7)")]
         [SerializeField] private float minWaitTime = 2f;
@@ -108,6 +110,7 @@ namespace FishingPanic
         {
             SetState(FishingState.Reeling);
             reelController.OverrideFromFishData(currentFish);
+            reelController.ApplyUpgrades(upgradeManager.RodMultiplier, upgradeManager.LineMultiplier);
             reelController.StartReeling();
         }
 
@@ -121,6 +124,7 @@ namespace FishingPanic
 
             float value = currentFish != null ? currentFish.CalculateValue(currentFishWeight) : 0f;
             GameManager.Instance.RegisterCatch(value, currentFishWeight);
+            economyManager.AddMoney(value); // auto-sell (lihat catatan desain Hari 4)
             Debug.Log($"[FishingManager] Caught {currentFish?.fishName}, weight {currentFishWeight:F1}kg, value ${value:F0}");
             // TODO Hari 5: tampilkan CatchResultUI (nama, berat, nilai - GDD Section 12)
 
