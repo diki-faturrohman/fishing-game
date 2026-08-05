@@ -8,7 +8,7 @@ Game sederhana tentang memancing yang terinspirasi dari game Stardew Valley.
 
 ## 🛠️ Teknologi
 
-* Unity
+* Unity (2022.3.62f3)
 * C#
 * Git & GitHub
 
