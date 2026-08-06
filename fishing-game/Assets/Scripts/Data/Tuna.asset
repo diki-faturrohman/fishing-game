@@ -15,9 +15,9 @@ MonoBehaviour:
   fishName: Tuna
   fishSprite: {fileID: 0}
   basePrice: 80
-  moveSpeed: 0
-  pullStrength: 0
-  maxTension: 0
+  moveSpeed: 20
+  pullStrength: 10
+  maxTension: 90
   minWeight: 20
   maxWeight: 200
   rarityWeight: 10

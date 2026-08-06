@@ -15,9 +15,9 @@ MonoBehaviour:
   fishName: Swordfish
   fishSprite: {fileID: 0}
   basePrice: 150
-  moveSpeed: 0
-  pullStrength: 0
-  maxTension: 0
+  moveSpeed: 20
+  pullStrength: 15
+  maxTension: 85
   minWeight: 30
   maxWeight: 250
   rarityWeight: 7

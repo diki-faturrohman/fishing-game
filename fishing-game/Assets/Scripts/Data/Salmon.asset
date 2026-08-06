@@ -15,9 +15,9 @@ MonoBehaviour:
   fishName: Salmon
   fishSprite: {fileID: 0}
   basePrice: 40
-  moveSpeed: 0
-  pullStrength: 0
-  maxTension: 0
+  moveSpeed: 25
+  pullStrength: 8
+  maxTension: 95
   minWeight: 1
   maxWeight: 15
   rarityWeight: 15

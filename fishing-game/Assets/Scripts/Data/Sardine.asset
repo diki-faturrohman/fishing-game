@@ -15,9 +15,9 @@ MonoBehaviour:
   fishName: Sardine
   fishSprite: {fileID: 0}
   basePrice: 10
-  moveSpeed: 0
-  pullStrength: 0
-  maxTension: 0
+  moveSpeed: 35
+  pullStrength: 2
+  maxTension: 110
   minWeight: 0.02
   maxWeight: 0.2
   rarityWeight: 40

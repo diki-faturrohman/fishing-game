@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,9 +17,9 @@ namespace FishingPanic
     {
         [SerializeField] private FishingManager fishingManager;
         [SerializeField] private GameObject root;
-        [SerializeField] private Text fishNameText;
-        [SerializeField] private Text weightText;
-        [SerializeField] private Text valueText;
+        [SerializeField] private TextMeshProUGUI fishNameText;
+        [SerializeField] private TextMeshProUGUI weightText;
+        [SerializeField] private TextMeshProUGUI valueText;
         [SerializeField] private float displayDuration = 1.5f;
 
         private void OnEnable()

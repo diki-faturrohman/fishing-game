@@ -15,9 +15,9 @@ MonoBehaviour:
   fishName: Golden Fish
   fishSprite: {fileID: 0}
   basePrice: 500
-  moveSpeed: 0
-  pullStrength: 0
-  maxTension: 0
+  moveSpeed: 15
+  pullStrength: 17.5
+  maxTension: 80
   minWeight: 5
   maxWeight: 50
   rarityWeight: 3

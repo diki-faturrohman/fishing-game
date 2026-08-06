@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,18 +18,18 @@ namespace FishingPanic
         [SerializeField] private GameObject root;
 
         [Header("Rod Row")]
-        [SerializeField] private Text rodLevelText;
-        [SerializeField] private Text rodCostText;
+        [SerializeField] private TextMeshProUGUI rodLevelText;
+        [SerializeField] private TextMeshProUGUI rodCostText;
         [SerializeField] private Button rodBuyButton;
 
         [Header("Line Row")]
-        [SerializeField] private Text lineLevelText;
-        [SerializeField] private Text lineCostText;
+        [SerializeField] private TextMeshProUGUI lineLevelText;
+        [SerializeField] private TextMeshProUGUI lineCostText;
         [SerializeField] private Button lineBuyButton;
 
         [Header("Bait Row")]
-        [SerializeField] private Text baitLevelText;
-        [SerializeField] private Text baitCostText;
+        [SerializeField] private TextMeshProUGUI baitLevelText;
+        [SerializeField] private TextMeshProUGUI baitCostText;
         [SerializeField] private Button baitBuyButton;
 
         private void Awake()
@@ -70,7 +71,7 @@ namespace FishingPanic
             SetRow(UpgradeType.Bait, baitLevelText, baitCostText, baitBuyButton);
         }
 
-        private void SetRow(UpgradeType type, Text levelText, Text costText, Button buyButton)
+        private void SetRow(UpgradeType type, TextMeshProUGUI levelText, TextMeshProUGUI costText, Button buyButton)
         {
             int level = upgradeManager.GetLevel(type);
             int maxLevel = upgradeManager.GetMaxLevel(type);
