@@ -76,6 +76,12 @@ namespace FishingPanic
         {
             if (CurrentState != FishingState.Idle) return;
 
+            if (!GameManager.Instance.SessionActive)
+            {
+                Debug.Log("[FishingManager] Sesi sudah berakhir - tidak bisa cast lagi.");
+                return;
+            }
+
             if (activeRoutine != null) StopCoroutine(activeRoutine);
             activeRoutine = StartCoroutine(FishingSequence());
         }
