@@ -122,6 +122,66 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &55712331
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 55712332}
+  - component: {fileID: 55712333}
+  m_Layer: 5
+  m_Name: ShopUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &55712332
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55712331}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2115633926}
+  m_Father: {fileID: 2010980643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &55712333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55712331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3059d52e32ae226448d431a41afa3c75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  upgradeManager: {fileID: 1577906209}
+  root: {fileID: 2115633925}
+  rodLevelText: {fileID: 162794281}
+  rodCostText: {fileID: 740334499}
+  rodBuyButton: {fileID: 369698982}
+  lineLevelText: {fileID: 1640197036}
+  lineCostText: {fileID: 1127568554}
+  lineBuyButton: {fileID: 1163614876}
+  baitLevelText: {fileID: 1146807535}
+  baitCostText: {fileID: 283134324}
+  baitBuyButton: {fileID: 243452340}
 --- !u!1 &85198006
 GameObject:
   m_ObjectHideFlags: 0
@@ -157,10 +217,10 @@ RectTransform:
   - {fileID: 1163614875}
   m_Father: {fileID: 2115633926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 960.06055, y: -611.644}
+  m_SizeDelta: {x: 1920.1211, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &85198008
 MonoBehaviour:
@@ -658,10 +718,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1448044543}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 328.37762, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &157033083
 MonoBehaviour:
@@ -792,10 +852,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1448044543}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 795.1329, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &162794281
 MonoBehaviour:
@@ -928,10 +988,10 @@ RectTransform:
   - {fileID: 427828003}
   m_Father: {fileID: 1141689112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1660.1934, y: -50}
+  m_SizeDelta: {x: 319.8553, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &243452340
 MonoBehaviour:
@@ -1149,6 +1209,61 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 262892925}
   m_CullTransparentMesh: 1
+--- !u!1 &276605208
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 276605209}
+  - component: {fileID: 276605210}
+  m_Layer: 5
+  m_Name: CatchResultUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &276605209
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276605208}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1482215158}
+  m_Father: {fileID: 2010980643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &276605210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276605208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0f754cb8b6f7d94287c6c8ad7015de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fishingManager: {fileID: 1280570218}
+  root: {fileID: 1482215157}
+  fishNameText: {fileID: 935439629}
+  weightText: {fileID: 1928356040}
+  valueText: {fileID: 1557552069}
+  displayDuration: 1.5
 --- !u!1 &283134322
 GameObject:
   m_ObjectHideFlags: 0
@@ -1181,10 +1296,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1141689112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1261.8882, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &283134324
 MonoBehaviour:
@@ -1424,10 +1539,10 @@ RectTransform:
   - {fileID: 1827504297}
   m_Father: {fileID: 1448044543}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1660.1934, y: -50}
+  m_SizeDelta: {x: 319.8553, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &369698982
 MonoBehaviour:
@@ -1783,10 +1898,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 85198007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 328.37762, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &436474600
 MonoBehaviour:
@@ -2277,10 +2392,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1448044543}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1261.8882, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &740334499
 MonoBehaviour:
@@ -2984,10 +3099,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 85198007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1261.8882, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1127568554
 MonoBehaviour:
@@ -3121,10 +3236,10 @@ RectTransform:
   - {fileID: 243452339}
   m_Father: {fileID: 2115633926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 960.06055, y: -873.28796}
+  m_SizeDelta: {x: 1920.1211, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1141689113
 MonoBehaviour:
@@ -3184,10 +3299,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1141689112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 795.1329, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1146807535
 MonoBehaviour:
@@ -3454,10 +3569,10 @@ RectTransform:
   - {fileID: 1446355262}
   m_Father: {fileID: 85198007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1660.1934, y: -50}
+  m_SizeDelta: {x: 319.8553, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1163614876
 MonoBehaviour:
@@ -3620,14 +3735,13 @@ GameObject:
   - component: {fileID: 1263370594}
   - component: {fileID: 1263370597}
   - component: {fileID: 1263370596}
-  - component: {fileID: 1263370595}
   m_Layer: 5
   m_Name: FinalScoreUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1263370594
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3635,7 +3749,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1263370593}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3644,31 +3758,13 @@ RectTransform:
   - {fileID: 1304312498}
   - {fileID: 669099630}
   - {fileID: 467402535}
-  m_Father: {fileID: 2010980643}
+  m_Father: {fileID: 1598032128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1820.1211, y: 979.9319}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1263370595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1263370593}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f15247954f431ec40b8a58161c85f0f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  gameManager: {fileID: 1446807880}
-  root: {fileID: 1263370593}
-  totalFishText: {fileID: 262892927}
-  biggestFishText: {fileID: 1304312499}
-  moneyEarnedText: {fileID: 669099631}
-  finalScoreText: {fileID: 467402536}
 --- !u!114 &1263370596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4145,7 +4241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ab7294b67ffcad4693eb6a0cefd6718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sessionDuration: 300
+  sessionDuration: 20
 --- !u!1 &1448044542
 GameObject:
   m_ObjectHideFlags: 0
@@ -4181,10 +4277,10 @@ RectTransform:
   - {fileID: 369698981}
   m_Father: {fileID: 2115633926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 960.06055, y: -350}
+  m_SizeDelta: {x: 1920.1211, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1448044544
 MonoBehaviour:
@@ -4223,14 +4319,13 @@ GameObject:
   - component: {fileID: 1482215158}
   - component: {fileID: 1482215161}
   - component: {fileID: 1482215160}
-  - component: {fileID: 1482215159}
   m_Layer: 5
   m_Name: CatchResultUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1482215158
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4238,7 +4333,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1482215157}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4246,31 +4341,13 @@ RectTransform:
   - {fileID: 935439628}
   - {fileID: 1928356039}
   - {fileID: 1557552068}
-  m_Father: {fileID: 2010980643}
+  m_Father: {fileID: 276605209}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1482215159
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1482215157}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0f754cb8b6f7d94287c6c8ad7015de4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fishingManager: {fileID: 1280570218}
-  root: {fileID: 1482215157}
-  fishNameText: {fileID: 935439629}
-  weightText: {fileID: 1928356040}
-  valueText: {fileID: 1557552069}
-  displayDuration: 1.5
 --- !u!114 &1482215160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4341,10 +4418,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1141689112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 328.37762, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1549489785
 MonoBehaviour:
@@ -4635,6 +4712,61 @@ MonoBehaviour:
   maxBaitLevel: 5
   baitBaseCost: 60
   baitEffectPerLevel: 0.2
+--- !u!1 &1598032127
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1598032128}
+  - component: {fileID: 1598032129}
+  m_Layer: 5
+  m_Name: FinalScoreUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1598032128
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1598032127}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1263370594}
+  m_Father: {fileID: 2010980643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1598032129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1598032127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f15247954f431ec40b8a58161c85f0f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameManager: {fileID: 1446807880}
+  root: {fileID: 1263370593}
+  totalFishText: {fileID: 262892927}
+  biggestFishText: {fileID: 1304312499}
+  moneyEarnedText: {fileID: 669099631}
+  finalScoreText: {fileID: 467402536}
 --- !u!1 &1639310930
 GameObject:
   m_ObjectHideFlags: 0
@@ -4743,10 +4875,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 85198007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 795.1329, y: -50}
+  m_SizeDelta: {x: 456.75528, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1640197036
 MonoBehaviour:
@@ -5370,9 +5502,9 @@ RectTransform:
   m_Children:
   - {fileID: 138239197}
   - {fileID: 769451246}
-  - {fileID: 1482215158}
-  - {fileID: 2115633926}
-  - {fileID: 1263370594}
+  - {fileID: 1598032128}
+  - {fileID: 276605209}
+  - {fileID: 55712332}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5428,7 +5560,6 @@ GameObject:
   - component: {fileID: 2115633926}
   - component: {fileID: 2115633930}
   - component: {fileID: 2115633929}
-  - component: {fileID: 2115633928}
   - component: {fileID: 2115633927}
   m_Layer: 5
   m_Name: ShopUI
@@ -5436,7 +5567,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2115633926
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5444,7 +5575,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2115633925}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5452,12 +5583,12 @@ RectTransform:
   - {fileID: 1448044543}
   - {fileID: 85198007}
   - {fileID: 1141689112}
-  m_Father: {fileID: 2010980643}
+  m_Father: {fileID: 55712332}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1820.1211, y: 979.9319}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2115633927
 MonoBehaviour:
@@ -5485,29 +5616,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &2115633928
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2115633925}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3059d52e32ae226448d431a41afa3c75, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  upgradeManager: {fileID: 1577906209}
-  root: {fileID: 2115633925}
-  rodLevelText: {fileID: 162794281}
-  rodCostText: {fileID: 740334499}
-  rodBuyButton: {fileID: 369698982}
-  lineLevelText: {fileID: 1640197036}
-  lineCostText: {fileID: 1127568554}
-  lineBuyButton: {fileID: 1163614876}
-  baitLevelText: {fileID: 1146807535}
-  baitCostText: {fileID: 283134324}
-  baitBuyButton: {fileID: 243452340}
 --- !u!114 &2115633929
 MonoBehaviour:
   m_ObjectHideFlags: 0
