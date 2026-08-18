@@ -15,12 +15,21 @@ namespace FishingPanic
     {
         [SerializeField] private GameManager gameManager;
         [SerializeField] private GameObject root;
+        [SerializeField] private Button playAgainButton;
 
         [Header("Statistik Akhir (GDD Section 11)")]
         [SerializeField] private TextMeshProUGUI totalFishText;
         [SerializeField] private TextMeshProUGUI biggestFishText;
         [SerializeField] private TextMeshProUGUI moneyEarnedText;
         [SerializeField] private TextMeshProUGUI finalScoreText;
+
+        private void Awake()
+        {
+            if (playAgainButton != null)
+            {
+                playAgainButton.onClick.AddListener(HandlePlayAgain);
+            }
+        }
 
         private void OnEnable()
         {
@@ -56,6 +65,14 @@ namespace FishingPanic
 
             // TODO: kalau SaveManager sudah dibangun, bandingkan MoneyEarned dengan
             // HighScore tersimpan (PlayerPrefs) di sini, dan update kalau lebih tinggi.
+        }
+
+        private void HandlePlayAgain()
+        {
+            if (root != null) root.SetActive(false);
+            gameManager.StartSession();
+            // Catatan: EconomyManager (uang) dan UpgradeManager (level upgrade)
+            // sengaja TIDAK direset - progres kamu terbawa ke sesi berikutnya.
         }
     }
 }
