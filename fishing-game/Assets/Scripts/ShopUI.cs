@@ -4,14 +4,6 @@ using UnityEngine.UI;
 
 namespace FishingPanic
 {
-    /// <summary>
-    /// ShopUI.cs (TDD Section 6): "Tampilan dan pembelian upgrade."
-    /// GDD Section 12: "Shop: Daftar upgrade, level, harga, tombol Buy."
-    ///
-    /// Toggle buka/tutup shop dengan Tab sebagai placeholder - dokumen tidak
-    /// merinci kapan/bagaimana shop dibuka (mis. tombol HUD, jeda antar sesi).
-    /// Ganti sesuai kebutuhan UX final di Hari 6.
-    /// </summary>
     public class ShopUI : MonoBehaviour
     {
         [SerializeField] private UpgradeManager upgradeManager;
@@ -57,7 +49,6 @@ namespace FishingPanic
 
         private void Update()
         {
-            // TODO Hari 6: gantikan dengan tombol menu sungguhan, ini placeholder testing
             if (Input.GetKeyDown(KeyCode.Tab) && root != null)
             {
                 root.SetActive(!root.activeSelf);

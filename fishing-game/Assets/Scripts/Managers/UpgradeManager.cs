@@ -2,57 +2,42 @@ using UnityEngine;
 
 namespace FishingPanic
 {
-    /// <summary>
-    /// UpgradeManager.cs (TDD Section 6 & 10): "UpgradeManager menyimpan level Rod,
-    /// Line, dan Bait. Efek upgrade diterapkan ketika sesi memancing dimulai atau
-    /// saat ReelController menghitung parameter."
-    ///
-    /// Formula cost dan besaran efek per level TIDAK dirinci di GDD/TDD (disebut
-    /// "balancing" di Section 16) - nilai di bawah adalah starting point yang perlu
-    /// kamu tuning sambil playtest, bukan angka final.
-    ///
-    /// Input testing sementara (angka 1/2/3) disediakan supaya upgrade bisa dites
-    /// tanpa ShopUI - gantikan dengan pemanggilan dari tombol ShopUI di Hari 5.
-    /// </summary>
     public class UpgradeManager : MonoBehaviour
     {
         [Header("References")]
         [SerializeField] private EconomyManager economyManager;
         [SerializeField] private FishManager fishManager;
 
-        [Header("Better Rod - meningkatkan reel speed (GDD Section 10)")]
+        [Header("Better Rod")]
         [SerializeField] private int rodLevel = 0;
         [SerializeField] private int maxRodLevel = 5;
         [SerializeField] private float rodBaseCost = 50f;
-        [SerializeField] private float rodEffectPerLevel = 0.15f; // +15% reel speed / level
+        [SerializeField] private float rodEffectPerLevel = 0.15f; 
 
-        [Header("Stronger Line - meningkatkan batas maksimum tension (GDD Section 10)")]
+        [Header("Stronger Line")]
         [SerializeField] private int lineLevel = 0;
         [SerializeField] private int maxLineLevel = 5;
         [SerializeField] private float lineBaseCost = 40f;
-        [SerializeField] private float lineEffectPerLevel = 0.15f; // +15% max tension / level
+        [SerializeField] private float lineEffectPerLevel = 0.15f; 
 
-        [Header("Better Bait - meningkatkan peluang ikan langka (GDD Section 10)")]
+        [Header("Better Bait")]
         [SerializeField] private int baitLevel = 0;
         [SerializeField] private int maxBaitLevel = 5;
         [SerializeField] private float baitBaseCost = 60f;
-        [SerializeField] private float baitEffectPerLevel = 0.2f; // +20% bonus bobot ikan langka / level
+        [SerializeField] private float baitEffectPerLevel = 0.2f;
 
         public int RodLevel => rodLevel;
         public int LineLevel => lineLevel;
         public int BaitLevel => baitLevel;
 
-        /// <summary>Dipakai ReelController.ApplyUpgrades() saat mulai reeling.</summary>
         public float RodMultiplier => 1f + rodLevel * rodEffectPerLevel;
         public float LineMultiplier => 1f + lineLevel * lineEffectPerLevel;
         public float BaitMultiplier => 1f + baitLevel * baitEffectPerLevel;
 
-        /// <summary>Hari 5: ShopUI subscribe untuk refresh tampilan level/harga.</summary>
         public event System.Action OnUpgradeChanged;
 
         private void Start()
         {
-            // Efek upgrade diterapkan saat sesi mulai (TDD Section 10)
             ApplyBaitEffect();
         }
 
@@ -78,9 +63,6 @@ namespace FishingPanic
             }
         }
 
-        /// <summary>
-        /// Harga naik tiap level (placeholder formula - balancing menyusul).
-        /// </summary>
         public float GetCost(UpgradeType type)
         {
             int level = GetLevel(type);
@@ -88,10 +70,6 @@ namespace FishingPanic
             return Mathf.Round(baseCost * Mathf.Pow(level + 1, 1.5f));
         }
 
-        /// <summary>
-        /// Dipanggil ShopUI (Hari 5) saat tombol Buy ditekan. Untuk sekarang
-        /// dipanggil lewat input testing 1/2/3 di Update().
-        /// </summary>
         public bool TryPurchase(UpgradeType type)
         {
             int level = GetLevel(type);
@@ -106,7 +84,7 @@ namespace FishingPanic
             float cost = GetCost(type);
             if (!economyManager.SpendMoney(cost))
             {
-                return false; // pesan "saldo tidak cukup" sudah di-log EconomyManager
+                return false; 
             }
 
             IncrementLevel(type);

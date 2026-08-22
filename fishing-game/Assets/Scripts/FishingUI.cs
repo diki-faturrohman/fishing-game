@@ -3,11 +3,6 @@ using UnityEngine.UI;
 
 namespace FishingPanic
 {
-    /// <summary>
-    /// FishingUI.cs (TDD Section 6): "Bite prompt, tension bar, progress bar."
-    /// Full event-driven - tidak polling tiap frame kecuali saat reel aktif
-    /// (lewat ReelController.OnValuesChanged).
-    /// </summary>
     public class FishingUI : MonoBehaviour
     {
         [Header("References")]
@@ -17,7 +12,7 @@ namespace FishingPanic
         [Header("Bite Prompt")]
         [SerializeField] private GameObject bitePromptRoot;
 
-        [Header("Reel Bars - gunakan Image dengan Image Type = Filled")]
+        [Header("Reel Bars")]
         [SerializeField] private GameObject reelBarsRoot;
         [SerializeField] private Image tensionBarFill;
         [SerializeField] private Image progressBarFill;

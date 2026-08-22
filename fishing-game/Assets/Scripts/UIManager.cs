@@ -4,10 +4,6 @@ using UnityEngine.UI;
 
 namespace FishingPanic
 {
-    /// <summary>
-    /// UIManager.cs (arsitektur TDD Section 2: "menghubungkan data game dengan UI").
-    /// Menangani HUD: Money, Timer, Fish Count (GDD Section 12).
-    /// </summary>
     public class UIManager : MonoBehaviour
     {
         [Header("References")]
@@ -39,7 +35,6 @@ namespace FishingPanic
 
         private void Update()
         {
-            // Timer di-refresh tiap frame karena terus berjalan (bukan event-based)
             if (timerText == null) return;
 
             int totalSeconds = Mathf.CeilToInt(gameManager.TimeRemaining);

@@ -2,24 +2,15 @@ using UnityEngine;
 
 namespace FishingPanic
 {
-    /// <summary>
-    /// AudioManager.cs: Pusat pemutaran BGM dan SFX sesuai daftar audio di
-    /// GDD Section 14 (BGM loop, Cast, Bite, Reel, Tension warning, Catch,
-    /// Escape/line break, Shop/upgrade).
-    ///
-    /// Dipanggil dari manager lain lewat AudioManager.Instance?.PlayXxx() -
-    /// null-conditional supaya game tidak error walau AudioManager belum
-    /// ditaruh di scene saat testing.
-    /// </summary>
     public class AudioManager : MonoBehaviour
     {
         public static AudioManager Instance { get; private set; }
 
-        [Header("Audio Sources (tambahkan 2 komponen AudioSource di GameObject ini)")]
+        [Header("Audio Sources")]
         [SerializeField] private AudioSource bgmSource;
         [SerializeField] private AudioSource sfxSource;
 
-        [Header("Clips - GDD Section 14")]
+        [Header("Clips")]
         [SerializeField] private AudioClip bgmLoop;
         [SerializeField] private AudioClip castSound;
         [SerializeField] private AudioClip biteSound;

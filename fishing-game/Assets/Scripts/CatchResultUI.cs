@@ -4,15 +4,6 @@ using UnityEngine.UI;
 
 namespace FishingPanic
 {
-    /// <summary>
-    /// CatchResultUI.cs: "Catch Result: Nama ikan, berat, nilai" (GDD Section 12).
-    ///
-    /// CATATAN DESAIN: GDD asli menyebut ada tombol Sell/Continue di panel ini,
-    /// tapi karena Hari 4 kita desain auto-sell instan (lihat catatan di
-    /// EconomyManager.cs), tidak ada lagi transaksi manual untuk ditombolkan.
-    /// Panel ini murni menampilkan info tangkapan lalu hilang otomatis setelah
-    /// displayDuration detik.
-    /// </summary>
     public class CatchResultUI : MonoBehaviour
     {
         [SerializeField] private FishingManager fishingManager;
