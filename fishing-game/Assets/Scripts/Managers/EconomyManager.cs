@@ -23,6 +23,12 @@ namespace FishingPanic
             OnMoneyChanged?.Invoke(CurrentMoney);
         }
 
+        public void SetMoney(float amount)
+        {
+            CurrentMoney = Mathf.Max(0f, amount);
+            OnMoneyChanged?.Invoke(CurrentMoney);
+        }
+
         public bool SpendMoney(float amount)
         {
             if (amount <= 0f) return true;

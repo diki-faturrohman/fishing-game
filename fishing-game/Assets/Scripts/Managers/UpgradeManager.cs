@@ -8,19 +8,19 @@ namespace FishingPanic
         [SerializeField] private EconomyManager economyManager;
         [SerializeField] private FishManager fishManager;
 
-        [Header("Better Rod")]
+        [Header("Better Rod - meningkatkan reel speed (GDD Section 10)")]
         [SerializeField] private int rodLevel = 0;
         [SerializeField] private int maxRodLevel = 5;
         [SerializeField] private float rodBaseCost = 50f;
         [SerializeField] private float rodEffectPerLevel = 0.15f; 
 
-        [Header("Stronger Line")]
+        [Header("Stronger Line - meningkatkan batas maksimum tension (GDD Section 10)")]
         [SerializeField] private int lineLevel = 0;
         [SerializeField] private int maxLineLevel = 5;
         [SerializeField] private float lineBaseCost = 40f;
         [SerializeField] private float lineEffectPerLevel = 0.15f; 
 
-        [Header("Better Bait")]
+        [Header("Better Bait - meningkatkan peluang ikan langka (GDD Section 10)")]
         [SerializeField] private int baitLevel = 0;
         [SerializeField] private int maxBaitLevel = 5;
         [SerializeField] private float baitBaseCost = 60f;
@@ -62,7 +62,6 @@ namespace FishingPanic
                 default: return 0;
             }
         }
-
         public float GetCost(UpgradeType type)
         {
             int level = GetLevel(type);
@@ -103,6 +102,16 @@ namespace FishingPanic
         private void ApplyBaitEffect()
         {
             fishManager.SetBaitBonus(BaitMultiplier);
+        }
+
+        public void SetLevels(int rod, int line, int bait)
+        {
+            rodLevel = Mathf.Clamp(rod, 0, maxRodLevel);
+            lineLevel = Mathf.Clamp(line, 0, maxLineLevel);
+            baitLevel = Mathf.Clamp(bait, 0, maxBaitLevel);
+
+            ApplyBaitEffect(); 
+            OnUpgradeChanged?.Invoke(); 
         }
 
         private float GetBaseCost(UpgradeType type)
