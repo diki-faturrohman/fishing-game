@@ -8,19 +8,19 @@ namespace FishingPanic
         [SerializeField] private EconomyManager economyManager;
         [SerializeField] private FishManager fishManager;
 
-        [Header("Better Rod - meningkatkan reel speed (GDD Section 10)")]
+        [Header("Better Rod)")]
         [SerializeField] private int rodLevel = 0;
         [SerializeField] private int maxRodLevel = 5;
         [SerializeField] private float rodBaseCost = 50f;
         [SerializeField] private float rodEffectPerLevel = 0.15f; 
 
-        [Header("Stronger Line - meningkatkan batas maksimum tension (GDD Section 10)")]
+        [Header("Stronger Line)")]
         [SerializeField] private int lineLevel = 0;
         [SerializeField] private int maxLineLevel = 5;
         [SerializeField] private float lineBaseCost = 40f;
         [SerializeField] private float lineEffectPerLevel = 0.15f; 
 
-        [Header("Better Bait - meningkatkan peluang ikan langka (GDD Section 10)")]
+        [Header("Better Bait)")]
         [SerializeField] private int baitLevel = 0;
         [SerializeField] private int maxBaitLevel = 5;
         [SerializeField] private float baitBaseCost = 60f;
